@@ -1,0 +1,251 @@
+:root {
+    --bg-deep: #05070a;
+    --bg-surface: #0f172a;
+    --glass: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+
+    --channel-kitchen: #a78bfa;
+    /* Soft Purple */
+    --channel-hall: #34d399;
+    /* Emerald Green */
+    --channel-facility: #fbbf24;
+    /* Amber */
+    --channel-voice: #60a5fa;
+    /* Sky Blue */
+
+    --text-main: #f1f5f9;
+    --text-dim: #94a3b8;
+
+    --radius-xl: 24px;
+    --radius-lg: 16px;
+    --shadow-premium: 0 20px 50px rgba(0, 0, 0, 0.5);
+    --font-base: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background: var(--bg-deep);
+    color: var(--text-main);
+    font-family: var(--font-base);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Premium Layout */
+header {
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(20px);
+    padding: calc(var(--safe-top) + 20px) 24px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.card {
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-premium);
+    transition: transform 0.3s ease;
+}
+
+/* Wellness & Energy Shield */
+.wellness-card {
+    background: linear-gradient(135deg, #1e1b4b, #0f172a);
+    padding: 24px;
+    border-radius: var(--radius-xl);
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.wellness-card::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+}
+
+.wp-value {
+    font-size: 36px;
+    font-weight: 900;
+    color: #fbbf24;
+    text-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
+}
+
+/* Channel Tabs */
+.channel-pill {
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 800;
+    border: 1px solid var(--glass-border);
+    background: var(--glass);
+    color: var(--text-dim);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.channel-pill.active {
+    background: white;
+    color: black;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
+}
+
+/* Integrated Feed */
+.feed-item {
+    padding: 16px;
+    border-bottom: 1px solid var(--glass-border);
+    display: flex;
+    gap: 15px;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.feed-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+/* Mission Item */
+.mission-item {
+    background: rgba(255, 255, 255, 0.02);
+    margin-bottom: 12px;
+    padding: 20px;
+    border-radius: var(--radius-lg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 4px solid transparent;
+}
+
+.mission-item.done {
+    opacity: 0.6;
+    border-left-color: var(--channel-hall) !important;
+}
+
+/* Bottom Nav */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(15, 23, 42, 0.9);
+    backdrop-filter: blur(20px);
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 0 calc(env(safe-area-inset-bottom) + 12px);
+    border-top: 1px solid var(--glass-border);
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.nav-item.active {
+    color: var(--channel-kitchen);
+}
+
+/* Intelligent Bottom Sheet */
+.bottom-sheet {
+    position: fixed;
+    bottom: -100%;
+    left: 0;
+    right: 0;
+    z-index: 2000;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(30px);
+    transition: 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+    border-radius: 40px 40px 0 0;
+    box-shadow: 0 -15px 50px rgba(0, 0, 0, 0.6);
+}
+
+.bottom-sheet.show {
+    bottom: 0;
+}
+
+.sheet-content {
+    padding: 24px;
+    padding-bottom: calc(env(safe-area-inset-bottom) + 32px);
+}
+
+.handle {
+    width: 60px;
+    height: 6px;
+    background: var(--glass-border);
+    border-radius: 3px;
+    margin: 0 auto 24px;
+}
+
+.tag-btn {
+    border: 1px solid var(--glass-border);
+    background: var(--glass);
+    color: var(--text-main);
+    border-radius: 16px;
+    font-weight: 800;
+    padding: 10px;
+    transition: all 0.2s;
+}
+
+.tag-btn:active {
+    background: white;
+    color: black;
+}
+
+/* Mission Toast Overlay */
+.mission-toast {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.6);
+    background: rgba(59, 130, 246, 0.95);
+    padding: 40px 60px;
+    border-radius: 40px;
+    text-align: center;
+    font-size: 32px;
+    font-weight: 900;
+    color: white;
+    z-index: 10000;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.mission-toast.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
